@@ -115,9 +115,6 @@ class YamlModel:
         reduced_model_dict = self._get_reduced_model_dict()
         sbml_as_string = _parse_yaml_dict(reduced_model_dict)
 
-        with open(sbml_dir, 'w') as f_out:
-            f_out.write(sbml_as_string)
-
     def write_to_petab(self,
                        output_dir: str,
                        model_name: str,
