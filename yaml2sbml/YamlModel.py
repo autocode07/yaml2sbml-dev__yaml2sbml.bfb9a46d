@@ -247,26 +247,23 @@ class YamlModel:
 
         self._add_entry(entry_dict, 'odes')
 
-    def add_assignment(self,
-                       assignment_id: str,
-                       formula: str,
-                       over_write: bool = False):
+    def add_assignment(self, assignment_id: str, formula: str, over_write: bool = False):
         """
         Adds an assignment. Overwrites an existing assignment with the same id,
         if over_write=True.
         """
-        # if assignment exists: delete if over_write
-        if assignment_id in self.get_assignment_ids():
+        # Initialize assignments dictionary if it doesn't exist
+        if not hasattr(self, 'assignments'):
+            self.assignments = {}
+    
+        # Check if assignment already exists
+        if assignment_id in self.assignments:
             if over_write:
-                self.delete_assignment(assignment_id)
+                self.assignments[assignment_id] = formula
             else:
-                raise ValueError(f'Could not add assignment with id {assignment_id}: '
-                                 f'Assignment with the same id already exists.')
-
-        entry_dict = {'assignmentId': assignment_id,
-                      'formula': formula}
-
-        self._add_entry(entry_dict, 'assignments')
+                raise ValueError(f"Assignment with ID '{assignment_id}' already exists. Set over_write=True to overwrite.")
+        else:
+            self.assignments[assignment_id] = formula
 
     def add_function(self,
                      function_id: str,
