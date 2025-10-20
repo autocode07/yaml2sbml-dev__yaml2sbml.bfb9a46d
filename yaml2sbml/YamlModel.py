@@ -193,36 +193,35 @@ class YamlModel:
             return None
 
     # functions adding a value
-    def add_parameter(self,
-                      parameter_id: str,
-                      over_write: bool = False,
-                      nominal_value: float = None,
-                      parameter_name: str = None,
-                      parameter_scale: str = None,
-                      lower_bound: float = None,
-                      upper_bound: float = None,
-                      estimate: float = None):
+    def add_parameter(self, parameter_id: str, over_write: bool=False,
+        nominal_value: float=None, parameter_name: str=None, parameter_scale:
+        str=None, lower_bound: float=None, upper_bound: float=None, estimate:
+        float=None):
         """
         Adds a parameter. Overwrites an existing parameter with the same id,
         if over_write=True.
         """
-        # if parameter exists: delete if overwrite
-        if parameter_id in self.get_parameter_ids():
-            if over_write:
-                self.delete_parameter(parameter_id)
-            else:
-                raise ValueError(f'Could not add parameter with id {parameter_id}: '
-                                 f'Parameter with the same id already exists.')
-
-        entry_dict = {'parameterId': parameter_id,
-                      'nominalValue': nominal_value,
-                      'parameterName': parameter_name,
-                      'parameterScale': parameter_scale,
-                      'lowerBound': lower_bound,
-                      'upperBound': upper_bound,
-                      'estimate': estimate}
-
-        self._add_entry(entry_dict, 'parameters')
+        # Initialize parameters dictionary if it doesn't exist
+        if not hasattr(self, 'parameters'):
+            self.parameters = {}
+    
+        # Check if parameter already exists
+        if parameter_id in self.parameters and not over_write:
+            raise ValueError(f"Parameter with id '{parameter_id}' already exists. Set over_write=True to overwrite.")
+    
+        # Create parameter dictionary with all provided values
+        parameter_data = {
+            'parameter_id': parameter_id,
+            'nominal_value': nominal_value,
+            'parameter_name': parameter_name,
+            'parameter_scale': parameter_scale,
+            'lower_bound': lower_bound,
+            'upper_bound': upper_bound,
+            'estimate': estimate
+        }
+    
+        # Add or overwrite the parameter
+        self.parameters[parameter_id] = parameter_data
 
     def add_ode(self,
                 state_id: str,
