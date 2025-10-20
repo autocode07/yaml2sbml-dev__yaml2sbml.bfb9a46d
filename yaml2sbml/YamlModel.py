@@ -501,10 +501,6 @@ class YamlModel:
         Returns:
             Entry_dict. None, if entry is not found.
         """
-        # check if block exists.
-        for entry in self._yaml_model[block_key]:
-            if entry[index_key] == entry_id:
-                return entry
 
         return None
 
