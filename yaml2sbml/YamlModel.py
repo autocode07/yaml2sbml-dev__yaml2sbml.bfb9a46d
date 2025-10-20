@@ -158,26 +158,6 @@ class YamlModel:
         """
         _validate_yaml_from_dict(self._yaml_model)
 
-    def _get_reduced_model_dict(self) -> dict:
-        """
-        Returns a reduced model dict, where keys without an entry, where deleted.
-        (Returns a copy of the model dict!!)
-
-        Arguments:
-
-        Raises:
-
-        Returns:
-            reduced_model_dict
-        """
-        reduced_model_dict = {}
-
-        for (key, val) in self._yaml_model.items():
-            if val:
-                reduced_model_dict[key] = copy.deepcopy(val)
-
-        return reduced_model_dict
-
     # functionalities regarding the time
     def is_set_time(self):
         return bool(self._yaml_model['time'])
@@ -320,43 +300,6 @@ class YamlModel:
 
         self._add_entry(entry_dict, 'observables')
 
-    def add_condition(self,
-                      condition_id: str,
-                      condition_dict: dict,
-                      over_write: bool = False,
-                      condition_name: str = None):
-
-        """
-        Adds a condition. Overwrites an existing condition with the same id,
-        if over_write=True.
-
-        Arguments:
-        condition_id:
-            str, condition id
-        condition_dict:
-            dict, of the form {<parameter or state id>: <value>}.
-            Corresponds to entries in the PEtab condition table. See details there.
-        over_write:
-            bool, indicates if an existing condition should be overwritten
-        condition_name:
-            Condition name. Optional.
-
-        Returns:
-        """
-        # if condition exists: delete if over_write
-        if condition_id in self.get_condition_ids():
-            if over_write:
-                self.delete_condition(condition_id)
-            else:
-                raise ValueError(f'Could not add condition with id {condition_id}: '
-                                 f'Condition with the same id already exists.')
-
-        entry_dict = {'conditionId': condition_id,
-                      'conditionName': condition_name,
-                      **condition_dict}
-
-        self._add_entry(entry_dict, 'conditions')
-
     def _add_entry(self,
                    entry_dict: dict,
                    block_key: str):
@@ -396,10 +339,6 @@ class YamlModel:
     def get_observable_ids(self):
         """Returns a list with all observable ids."""
         return self._get_ids('observables', 'observableId')
-
-    def get_condition_ids(self):
-        """Returns a list with all conditions ids."""
-        return self._get_ids('conditions', 'conditionId')
 
     def _get_ids(self,
                  block_key: str,
@@ -538,26 +477,6 @@ class YamlModel:
 
             raise ValueError(f'Could not delete assignment {assignment_id}. '
                              f'Invalid assignmentId.')
-
-    def delete_function(self,
-                        function_id: str):
-        """Deletes a function. Raises a ValueError, if function does not exist."""
-        if not self._delete_entry('functions',
-                                  'functionId',
-                                  function_id):
-
-            raise ValueError(f'Could not delete function {function_id}. '
-                             f'Invalid functionId.')
-
-    def delete_observable(self,
-                          observable_id: str):
-        """Deletes an observable. Raises a ValueError, if observable does not exist."""
-        if not self._delete_entry('observables',
-                                  'observableId',
-                                  observable_id):
-
-            raise ValueError(f'Could not delete observable {observable_id}. '
-                             f'Invalid observableId.')
 
     def delete_condition(self,
                          condition_id: str):
