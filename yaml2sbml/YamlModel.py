@@ -529,15 +529,10 @@ class YamlModel:
             raise ValueError(f'Could not delete ODE for state {state_id}. '
                              f'Invalid stateId.')
 
-    def delete_assignment(self,
-                          assignment_id: str):
+    def delete_assignment(self, assignment_id: str):
         """Deletes an assignment. Raises a ValueError, if assignment does not exist."""
-        if not self._delete_entry('assignments',
-                                  'assignmentId',
-                                  assignment_id):
-
-            raise ValueError(f'Could not delete assignment {assignment_id}. '
-                             f'Invalid assignmentId.')
+        """TODO: Implement this function"""
+        pass
 
     def delete_function(self,
                         function_id: str):
